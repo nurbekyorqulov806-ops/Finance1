@@ -1,0 +1,30 @@
+{% extends 'tracker/base.html' %}
+{% block title %}Yangi xarajat{% endblock %}
+{% block bodyclass %}bg-red-section{% endblock %}
+{% block topbar %}
+  <a href="{% url 'expense_list' %}" class="back-link">← Orqaga</a>
+  <span></span>
+{% endblock %}
+{% block content %}
+  <div class="section-title">Yangi xarajat</div>
+  <div class="section-month">{{ month }} oyi</div>
+
+  <form method="post">
+    {% csrf_token %}
+    <div class="field">
+      <label for="reason">Xarajat nimaga ketdi?</label>
+      <input type="text" id="reason" name="reason" placeholder="Masalan: oziq-ovqat, ijaraga..." value="{{ form_data.reason|default:'' }}" required>
+    </div>
+    <div class="field">
+      <label for="amount">Qancha bo'ldi?</label>
+      <div class="amount-row">
+        <input type="number" step="0.01" id="amount" name="amount" placeholder="Summa" value="{{ form_data.amount|default:'' }}" required>
+        <select name="currency">
+          <option value="SUM">so'm</option>
+          <option value="USD">dollar</option>
+        </select>
+      </div>
+    </div>
+    <button type="submit" class="btn-save">Saqlash</button>
+  </form>
+{% endblock %}

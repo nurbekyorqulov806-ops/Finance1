@@ -1,0 +1,32 @@
+{% extends 'tracker/base.html' %}
+{% block title %}Xarajatlar{% endblock %}
+{% block bodyclass %}bg-red-section{% endblock %}
+{% block topbar %}
+  <a href="{% url 'home' %}" class="back-link">← Orqaga</a>
+  <a href="{% url 'switch_month' %}" class="menu-link">☰</a>
+{% endblock %}
+{% block content %}
+  <div class="section-title">Xarajatlar</div>
+  <div class="section-month">{{ month }} oyi</div>
+
+  {% if expenses %}
+    <div class="entries-frame">
+      {% for e in expenses %}
+        <div class="entry">
+          <div class="top-row">
+            <span class="source">{{ e.reason }}</span>
+            <span class="amount">{{ e.amount }} {% if e.currency == 'SUM' %}so'm{% else %}$ {% endif %}</span>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+    <a href="{% url 'expense_add' %}" class="add-card small">
+      <span class="plus">+</span>
+    </a>
+  {% else %}
+    <a href="{% url 'expense_add' %}" class="add-card">
+      <span class="plus">+</span>
+      <span class="hint">Bosing va yangi xarajatingizni kiriting: nimaga ketdi va qancha bo'ldi.</span>
+    </a>
+  {% endif %}
+{% endblock %}

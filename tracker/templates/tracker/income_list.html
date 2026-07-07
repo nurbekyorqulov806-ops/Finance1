@@ -1,0 +1,33 @@
+{% extends 'tracker/base.html' %}
+{% block title %}Daromadlar{% endblock %}
+{% block bodyclass %}bg-green-section{% endblock %}
+{% block topbar %}
+  <a href="{% url 'home' %}" class="back-link">← Orqaga</a>
+  <a href="{% url 'switch_month' %}" class="menu-link">☰</a>
+{% endblock %}
+{% block content %}
+  <div class="section-title">Daromadlar</div>
+  <div class="section-month">{{ month }} oyi</div>
+
+  {% if incomes %}
+    <div class="entries-frame">
+      {% for i in incomes %}
+        <div class="entry">
+          <div class="top-row">
+            <span class="source">{{ i.source }}</span>
+            <span class="amount">{{ i.amount }} {% if i.currency == 'SUM' %}so'm{% else %}$ {% endif %}</span>
+          </div>
+          <div class="plan">{{ i.plan }}</div>
+        </div>
+      {% endfor %}
+    </div>
+    <a href="{% url 'income_add' %}" class="add-card small">
+      <span class="plus">+</span>
+    </a>
+  {% else %}
+    <a href="{% url 'income_add' %}" class="add-card">
+      <span class="plus">+</span>
+      <span class="hint">Bosing va yangi daromadingizni kiriting: qayerdan keldi, qancha va uni qanday ishlatishni rejalashtirayotganingizni yozasiz.</span>
+    </a>
+  {% endif %}
+{% endblock %}

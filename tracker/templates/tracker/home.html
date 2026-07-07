@@ -1,0 +1,34 @@
+{% extends 'tracker/base.html' %}
+{% block title %}Finance — Bosh sahifa{% endblock %}
+{% block bodyclass %}bg-navy{% endblock %}
+{% block topbar %}
+  <a href="{% url 'logout' %}" class="back-link">Chiqish</a>
+  <span></span>
+{% endblock %}
+{% block content %}
+  <div class="greeting">Assalomu alaykum, {{ request.user.username }}!</div>
+  <p class="intro-text">
+    Bu sizning shaxsiy moliya daftaringiz — <strong>{{ month }}</strong> oyi uchun.
+    Bu yerda oylik daromadlaringizni va xarajatlaringizni alohida kiritib boraverasiz,
+    sayt esa ularning farqini avtomatik hisoblab, sizga qancha mablag' qolganini ko'rsatib turadi.
+  </p>
+
+  <a href="{% url 'income_list' %}" class="nav-row income">
+    <span class="label">Daromadlar</span>
+    <span class="arrow">→</span>
+  </a>
+  <a href="{% url 'expense_list' %}" class="nav-row expense">
+    <span class="label">Xarajatlar</span>
+    <span class="arrow">→</span>
+  </a>
+
+  {% if has_data %}
+  <a href="{% url 'balance' %}" class="balance-card" style="display:block;">
+    <div class="label">Qoldiq</div>
+    {% for code, t in totals.items %}
+      <div class="sub">{{ t.balance }} {% if code == 'SUM' %}so'm{% else %}$ {% endif %}</div>
+      <div class="mini">{{ month }} oyi uchun joriy qoldiq</div>
+    {% endfor %}
+  </a>
+  {% endif %}
+{% endblock %}

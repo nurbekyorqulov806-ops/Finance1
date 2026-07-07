@@ -1,0 +1,24 @@
+{% extends 'tracker/base.html' %}
+{% block title %}Oy tanlash{% endblock %}
+{% block bodyclass %}bg-navy{% endblock %}
+{% block topbar %}
+  <a href="{% url 'home' %}" class="back-link">← Orqaga</a>
+  <span></span>
+{% endblock %}
+{% block content %}
+  <div class="greeting" style="font-size:1.4rem;">Joriy oy: {{ current_month }}</div>
+  <p class="intro-text">Yangi oy uchun boshqa oyni tanlang. Har bir oyning hisob-kitobi alohida saqlanadi.
+  Yashil nuqta — o'sha oyda allaqachon ma'lumot borligini bildiradi.</p>
+
+  <div class="month-grid">
+    {% for value, label in months %}
+      <form class="month-form" method="post">
+        {% csrf_token %}
+        <input type="hidden" name="month" value="{{ value }}">
+        <button type="submit" class="month-btn {% if value == current_month %}current{% endif %} {% if value in months_with_data %}has-data{% endif %}">
+          {{ label }}
+        </button>
+      </form>
+    {% endfor %}
+  </div>
+{% endblock %}

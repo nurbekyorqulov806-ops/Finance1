@@ -1,0 +1,29 @@
+{% extends 'tracker/base.html' %}
+{% block title %}Finance — Kirish{% endblock %}
+{% block bodyclass %}bg-login{% endblock %}
+{% block content %}
+<div class="login-wrap">
+  <div class="brand-seal"><span>Finance</span></div>
+  <form class="login-form" method="post">
+    {% csrf_token %}
+    <div>
+      <label for="username">Ismingiz</label>
+      <input type="text" id="username" name="username" placeholder="Masalan: Aziz" required autofocus>
+    </div>
+    <div>
+      <label for="password">Parol</label>
+      <input type="password" id="password" name="password" placeholder="Parolingiz" required>
+    </div>
+    <div>
+      <label for="month">Qaysi oy uchun?</label>
+      <select id="month" name="month" required>
+        <option value="" disabled selected>Oyni tanlang</option>
+        {% for value, label in months %}
+          <option value="{{ value }}">{{ label }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <button type="submit" class="btn-login">Kirish</button>
+  </form>
+</div>
+{% endblock %}

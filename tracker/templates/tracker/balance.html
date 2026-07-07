@@ -1,0 +1,24 @@
+{% extends 'tracker/base.html' %}
+{% block title %}Qoldiq{% endblock %}
+{% block bodyclass %}bg-navy{% endblock %}
+{% block topbar %}
+  <a href="{% url 'home' %}" class="back-link">← Orqaga</a>
+  <a href="{% url 'switch_month' %}" class="menu-link">☰</a>
+{% endblock %}
+{% block content %}
+  <div class="section-title" style="color: var(--gold);">Qoldiq</div>
+  <div class="section-month">{{ month }} oyi</div>
+
+  {% if totals %}
+    {% for code, t in totals.items %}
+      <div class="currency-heading">{% if code == 'SUM' %}So'mda{% else %}Dollarda{% endif %}</div>
+      <div class="calc-frame">
+        <div class="calc-row"><span class="k">Daromadlar</span><span>{{ t.income }} {% if code == 'SUM' %}so'm{% else %}${% endif %}</span></div>
+        <div class="calc-row"><span class="k">Xarajatlar</span><span>− {{ t.expense }} {% if code == 'SUM' %}so'm{% else %}${% endif %}</span></div>
+        <div class="calc-row total"><span class="k">Qoldiq</span><span>{{ t.balance }} {% if code == 'SUM' %}so'm{% else %}${% endif %}</span></div>
+      </div>
+    {% endfor %}
+  {% else %}
+    <div class="empty-note">Hali daromad yoki xarajat kiritilmagan. Qoldiqni ko'rish uchun avval biror ma'lumot kiriting.</div>
+  {% endif %}
+{% endblock %}
